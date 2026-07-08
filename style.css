@@ -1591,7 +1591,226 @@ body {
     font-weight: 500;
 }
 
+
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+/* =====================================================
+   RESPONSIVE — TABLET (max-width: 1024px)
+   ===================================================== */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 220px;
+        --header-height: 64px;
+    }
+
+    .sidebar-brand h1 { font-size: 1rem; }
+
+    .learning-grid {
+        grid-template-columns: 1fr 300px;
+        gap: 16px;
+    }
+
+    .tab-pane { padding: 16px; }
+
+    .hud-header { padding: 0 20px; }
+    .project-title h2 { font-size: 1.05rem; }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE (max-width: 768px)
+   ===================================================== */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 56px;
+    }
+
+    /* Allow page to scroll on mobile */
+    body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* Stack vertically */
+    .app-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* ---- Sidebar → Top bar on mobile ---- */
+    .sidebar {
+        width: 100%;
+        flex-direction: column;
+        padding: 12px 16px 8px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 10px;
+    }
+
+    .sidebar-brand h1 { font-size: 1rem; }
+    .brand-subtitle { display: none; }
+
+    .project-selector-wrapper {
+        margin-bottom: 10px;
+        padding: 0;
+    }
+
+    .project-selector { padding: 8px 10px; font-size: 0.85rem; }
+
+    /* Nav jadi horizontal scrollable */
+    .sidebar-nav {
+        flex-direction: row;
+        gap: 6px;
+        overflow-x: auto;
+        flex-grow: 0;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+    .sidebar-nav::-webkit-scrollbar { display: none; }
+
+    .nav-item {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 0.82rem;
+        gap: 6px;
+        white-space: nowrap;
+    }
+    .nav-item .icon { width: 16px; height: 16px; }
+    .nav-item.active {
+        border-left: none;
+        border-bottom: 2px solid var(--color-primary);
+        padding-left: 14px;
+    }
+
+    /* ---- Main content scrollable ---- */
+    .main-content {
+        height: auto;
+        overflow: visible;
+        flex: 1;
+    }
+
+    /* HUD header */
+    .hud-header {
+        padding: 0 16px;
+        height: var(--header-height);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .project-title h2 { font-size: 0.95rem; }
+    .badge-tag { font-size: 0.65rem; }
+
+    .btn span { display: none; }
+    .btn-icon svg { margin: 0; }
+    .btn { padding: 8px 12px; }
+
+    /* Tab pane scrollable */
+    .tab-contents {
+        position: relative;
+        overflow: visible;
+        height: auto;
+    }
+
+    .tab-pane {
+        position: relative;
+        height: auto;
+        padding: 12px;
+        opacity: 1;
+        pointer-events: auto;
+        display: none;
+        overflow: visible;
+    }
+    .tab-pane.active { display: block; }
+
+    /* ---- Learning grid → vertical stack ---- */
+    .learning-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 55vw auto;
+        height: auto;
+        gap: 12px;
+    }
+
+    /* 3D Canvas fixed height on mobile */
+    .canvas-card {
+        height: 55vw;
+        min-height: 240px;
+        max-height: 360px;
+    }
+
+    #threejs-container { position: absolute; }
+
+    .canvas-hud { top: 10px; left: 10px; right: 10px; }
+    .helper-text { font-size: 0.72rem; padding: 6px 10px; }
+
+    /* Controls overlay smaller */
+    .controls-overlay { gap: 4px; }
+    .btn-control { width: 30px; height: 30px; font-size: 0.9rem; }
+
+    /* Info panel scrollable */
+    .info-panel {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .quick-select-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .quick-btn { padding: 8px 6px; font-size: 0.78rem; }
+
+    .details-card { padding: 16px; }
+
+    /* ---- Hotspot labels smaller ---- */
+    .hotspot-label {
+        font-size: 0.65rem;
+        padding: 3px 7px 3px 5px;
+        gap: 4px;
+    }
+    .hotspot-label .dot { width: 7px; height: 7px; }
+    .hotspot-label .ring { width: 16px; height: 16px; }
+
+    /* ---- AR Tab ---- */
+    .ar-container { height: 55vw; min-height: 240px; }
+
+    /* ---- Quiz Tab ---- */
+    .quiz-wrapper {
+        padding: 0;
+        align-items: flex-start;
+    }
+    .quiz-card { padding: 20px 16px; }
+    .quiz-options { gap: 8px; }
+    .quiz-option { padding: 12px 14px; font-size: 0.88rem; }
+
+    /* ---- Certificate ---- */
+    .cert-card { padding: 24px 16px; }
+    .cert-name { font-size: 1.3rem; }
+
+    /* ---- Share modal ---- */
+    .modal-content { padding: 24px 16px; margin: 16px; }
+
+    /* ---- Toast ---- */
+    .toast-container { bottom: 12px; right: 12px; left: 12px; }
+    .toast { font-size: 0.82rem; }
+}
+
+/* ---- Very small phones (max-width: 380px) ---- */
+@media (max-width: 380px) {
+    .quick-select-grid { grid-template-columns: repeat(2, 1fr); }
+    .sidebar-brand h1 { font-size: 0.9rem; }
+    .canvas-card { height: 60vw; }
+    .learning-grid { grid-template-rows: 60vw auto; }
+}
+
