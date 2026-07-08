@@ -1305,7 +1305,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headModel) { scene.remove(headModel); headModel = null; }
         mixer = null; headBone = null; handBone = null;
 
-        // Build new model
+        // Hide loading spinner and build new model
+        hideLoader();
         setupFallbackModel();
 
         // Rebuild hotspot labels
