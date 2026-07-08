@@ -478,8 +478,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Setup clock for animation mixer
         clock = new THREE.Clock();
 
-        // Load FBX Model (with fallbacks)
-        loadFBXModel();
+        // Model loading is handled by loadProject() after initLearning3D completes
+        // (Do NOT call loadFBXModel here — currentProject may not be set yet)
 
         // Resize handler
         window.addEventListener('resize', onWindowResize);
@@ -1885,19 +1885,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Startup Initializations ---
     initLearning3D();
-    
+
     // Read which project to load from the HTML page's body[data-project] attribute.
-    // panca-indera.html → data-project="panca_indera"
-    // bagian-tumbuhan.html → data-project="bagian_tumbuhan"
-    // Falls back to 'panca_indera' if not set.
     const pageProject = document.body.dataset.project || 'panca_indera';
     
     // Sync the dropdown to the current page project (if dropdown exists)
     const projectDropdown = document.getElementById('project-selector-dropdown');
     if (projectDropdown) projectDropdown.value = pageProject;
     
-    // Load project after Three.js is ready
-    setTimeout(() => loadProject(pageProject), 200);
+    // Load project immediately (Three.js is ready synchronously above)
+    loadProject(pageProject);
     
     // Quick delay trigger resize to make sure ThreeJS container computes correct offset sizing
     triggerResize();
