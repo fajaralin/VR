@@ -1349,13 +1349,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Rebuild guide timeline
         const timeline = document.getElementById('guide-timeline-container');
-        timeline.innerHTML = '';
-        currentProject.timelineSteps.forEach(ts => {
-            const item = document.createElement('div');
-            item.className = 'timeline-item';
-            item.innerHTML = `<div class="timeline-step">${ts.step}</div><div class="timeline-content"><h4>${ts.title}</h4><p>${ts.desc}</p></div>`;
-            timeline.appendChild(item);
-        });
+        if (timeline) {
+            timeline.innerHTML = '';
+            currentProject.timelineSteps.forEach(ts => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                item.innerHTML = `<div class="timeline-step">${ts.step}</div><div class="timeline-content"><h4>${ts.title}</h4><p>${ts.desc}</p></div>`;
+                timeline.appendChild(item);
+            });
+        }
 
         // Update quiz title & intro
         const quizH2 = document.querySelector('#quiz-start h2');
@@ -1890,7 +1892,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageProject = document.body.dataset.project || 'panca_indera';
     
     // Sync the dropdown to the current page project (if dropdown exists)
-    const projectDropdown = document.getElementById('project-selector-dropdown');
     if (projectDropdown) projectDropdown.value = pageProject;
     
     // Load project immediately (Three.js is ready synchronously above)
