@@ -1885,9 +1885,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Startup Initializations ---
     initLearning3D();
     
-    // After Three.js is ready, load initial project dynamically (panca_indera default)
-    // Small timeout to ensure scene is initialized
-    setTimeout(() => loadProject('panca_indera'), 200);
+    // Read which project to load from the HTML page's body[data-project] attribute.
+    // panca-indera.html → data-project="panca_indera"
+    // bagian-tumbuhan.html → data-project="bagian_tumbuhan"
+    // Falls back to 'panca_indera' if not set.
+    const pageProject = document.body.dataset.project || 'panca_indera';
+    
+    // Sync the dropdown to the current page project (if dropdown exists)
+    const projectDropdown = document.getElementById('project-selector-dropdown');
+    if (projectDropdown) projectDropdown.value = pageProject;
+    
+    // Load project after Three.js is ready
+    setTimeout(() => loadProject(pageProject), 200);
     
     // Quick delay trigger resize to make sure ThreeJS container computes correct offset sizing
     triggerResize();
